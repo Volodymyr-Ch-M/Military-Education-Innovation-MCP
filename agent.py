@@ -21,13 +21,15 @@ def settings():
     return key, model or "llama-3.3-70b-versatile"
 
 
-async def ask(tools, question, key, model, transport=None):
+async def ask(tools, question, key, model, transport=None, *, history=(), lang="uk"):
     payload = {
-        "model": model, "parallel_tool_calls": False, "stream": False, "options": {"temperature": 0},
+        "model": model, "parallel_tool_calls": False, "stream": False, "temperature": 0,
         "messages": [
-            {"role": "system", "content": "Choose one education tool. Never invent missing inputs. "
+            {"role": "system", "content": "You help instructors in professional military education. Answer teaching questions directly. For ranking, plans or statistics use one matching tool. Never invent missing inputs. "
              "Use analysis for аналіз, argumentation for аргументація, reflection for рефлексія. "
-             "For missing required inputs ask in Ukrainian. Keep topics in Ukrainian."},
+             "Ask for missing required inputs. Preserve the topic. "
+             + ("Reply in English." if lang == "en" else "Reply in Ukrainian.")},
+            *history,
             {"role": "user", "content": question}],
         "tools": [{"type": "function", "function": {
             "name": t.name, "description": t.description, "parameters": t.inputSchema

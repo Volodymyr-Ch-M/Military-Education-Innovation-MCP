@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Military Education Innovation MCP</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/compass.js"></script></head>
+<body>
+<header><div class="wrap row">
+<svg class="logo" viewBox="0 0 48 54" aria-hidden="true"><path fill="#122e44" d="M2 2h44v29Q43 44 24 53 5 44 2 31Z"/><path fill="none" stroke="#eed29a" stroke-width="2" d="M10 18l14 5 14-5v13l-14 6-14-6Z M24 23v14M10 14l14 5 14-5"/><path fill="#eed29a" d="M24 4l2 4 5 1-4 2 1 5-4-3-4 3 1-5-4-2 5-1Z"/></svg>
+<div class="brand">Military Education<span>Innovation MCP</span></div>
+<div class="languages"><button id="uk" lang="uk">UA</button><button id="en" lang="en">EN</button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><canvas id="map" aria-hidden="true"></canvas><div><small id="eyebrow"></small><h1 id="title"></h1><p id="subtitle"></p></div></section>
+<div class="grid">
+<section class="card workspace">
+<nav id="tabs"></nav>
+<div class="inside"><form id="work"></form><div id="result" aria-live="polite"></div></div>
+</section>
+<aside class="card" id="chat">
+<div class="chathead row"><span id="spark"></span><div><h2 id="assistant"></h2><div id="status"></div></div><button id="clear"></button></div>
+<div id="messages" role="log"></div>
+<div class="composer"><form id="send"><textarea id="question" rows="2" maxlength="4000" required></textarea><button id="submit"></button></form><div id="privacy"></div></div>
+</aside>
+</div></main>
+</body></html>

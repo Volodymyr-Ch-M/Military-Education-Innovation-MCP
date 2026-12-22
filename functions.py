@@ -1,4 +1,5 @@
 from statistics import mean
+from typing import Literal
 from schemas import Goal, Level, Tech, Recommendation, Stage, Session, Group, Comparison
 
 # goal, preferred level, minimum minutes, preferred group limit, technology, activity
@@ -39,8 +40,9 @@ def recommend_teaching_method(goal: Goal, learners: int, minutes: int,
 def design_learning_session(topic: str, goal: Goal, learners: int, minutes: int,
                             level: Level = "advanced",
                             technologies: list[Tech] | None = None,
-                            method: str | None = None) -> Session:
-    """Plan a session in Ukrainian. Omit method for the top recommendation."""
+                            method: str | None = None,
+                            language: Literal["uk", "en"] = "uk") -> Session:
+    """Plan a session in Ukrainian or English. Omit method for the top recommendation."""
     if not topic.strip():
         raise ValueError("Вкажіть тему.")
     choices = recommend_teaching_method(goal, learners, minutes, level, technologies)
@@ -57,6 +59,25 @@ def design_learning_session(topic: str, goal: Goal, learners: int, minutes: int,
                "argumentation": "Подайте тезу, доказ і відповідь на заперечення.",
                "reflection": "Визначте одну зміну й критерій її успіху."}[goal]
     intro, review, closing = minutes // 10, minutes // 5, minutes // 10
+    if language == "en":
+        activity = {
+            "Case Study": "Compare two public sources and distinguish facts from assumptions.",
+            "Debate": "In pairs, defend opposite claims. Swap roles and check the evidence.",
+            "AAR": "Compare the previous session’s goal with its outcome. Explain the gaps.",
+            "Socratic dialogue": "In pairs, clarify a claim, request evidence and find a counterexample.",
+        }[selected]
+        if learners > limit:
+            activity = f"Work in groups of up to {limit}. " + activity
+        medium = tech if tech in (technologies or []) else "paper"
+        outcome = {"analysis": "Identify a fact and an assumption. Explain the difference.",
+                   "argumentation": "Give a claim, evidence and a response to an objection.",
+                   "reflection": "Identify one change and a measure of success."}[goal]
+        return Session(topic=topic.strip(), method=selected, minutes=minutes, stages=[
+            Stage(minutes=intro, activity=f"Opening task on “{topic.strip()}”. " + outcome),
+            Stage(minutes=minutes-intro-review-closing, activity=activity + f" Medium: {medium}."),
+            Stage(minutes=review, activity="Check conclusions against sources. Get instructor feedback."),
+            Stage(minutes=closing, activity="Individual assessment. " + outcome),
+        ])
     return Session(topic=topic.strip(), method=selected, minutes=minutes, stages=[
         Stage(minutes=intro, activity=f"Вхідне завдання за темою «{topic.strip()}». " + outcome),
         Stage(minutes=minutes-intro-review-closing, activity=activity + f" Засіб: {medium}."),

@@ -70,6 +70,28 @@
         "focus": true,
         "reveal": "always"
       }
+    },
+    {
+      "label": "4 Open web interface",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "webapp.py"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1"
+        }
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "reveal": "always"
+      }
     }
   ]
 }
