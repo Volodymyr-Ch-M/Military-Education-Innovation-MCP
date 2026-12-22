@@ -1,0 +1,5 @@
+{
+  "recommend_teaching_method": {"goal":"analysis","learners":16,"minutes":90,"technologies":["board"]},
+  "design_learning_session": {"topic":"Критична оцінка відкритих джерел","goal":"analysis","learners":16,"minutes":90,"technologies":["board"]},
+  "evaluate_learning_effectiveness": {"control_pre":[60,64],"control_post":[72,76],"experimental_pre":[60,62],"experimental_post":[85,87]}
+}
