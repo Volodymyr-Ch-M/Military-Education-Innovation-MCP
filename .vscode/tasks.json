@@ -50,7 +50,7 @@
       }
     },
     {
-      "label": "3 Ask my agent",
+      "label": "3 Ask Groq agent",
       "type": "process",
       "command": "${workspaceFolder}/.venv/bin/python",
       "args": [
