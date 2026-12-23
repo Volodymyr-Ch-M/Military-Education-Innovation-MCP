@@ -9,6 +9,10 @@ import agent
 
 
 class GroqTests(unittest.IsolatedAsyncioTestCase):
+    def test_default_model(self):
+        with patch.dict(agent.os.environ, {}, clear=True), patch.object(agent, "dotenv_values", return_value={}):
+            self.assertEqual(agent.settings(), ("", "openai/gpt-oss-120b"))
+
     async def test_dispatch(self):
         cases = json.loads((agent.ROOT / "expected.json").read_text(encoding="utf-8"))
         original = agent.ask

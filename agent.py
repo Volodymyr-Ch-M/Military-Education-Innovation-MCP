@@ -18,7 +18,7 @@ def settings():
     local = dotenv_values(ROOT / ".env", interpolate=False)
     key = (os.getenv("GROQ_API_KEY") or local.get("GROQ_API_KEY") or "").strip()
     model = (os.getenv("GROQ_MODEL") or local.get("GROQ_MODEL") or "").strip()
-    return key, model or "llama-3.3-70b-versatile"
+    return key, model or "openai/gpt-oss-120b"
 
 
 async def ask(tools, question, key, model, transport=None, *, history=(), lang="uk"):

@@ -83,7 +83,7 @@ function output(r){
   return box;
 }
 const invalid=()=>t('Перевірте тему, тривалість, доступність методу та парність оцінок (0–100).','Check topic, duration, method availability and paired scores (0–100).');
-const keyHint=()=>t('Додайте GROQ_API_KEY у файл .env та оновіть сторінку.','Set GROQ_API_KEY in .env and refresh this page.');
+const keyHint=()=>t('Скопіюйте .env.example у .env, якщо .env ще немає. Вкажіть GROQ_API_KEY у .env та оновіть сторінку.','If .env is missing, copy .env.example to .env. Set GROQ_API_KEY in .env and refresh this page.');
 async function run(body){
   const response=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang,...body})});
   const result=await response.json();
